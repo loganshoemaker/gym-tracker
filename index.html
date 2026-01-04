@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gym Workout Tracker - Log your workouts using Google Sheets">
+    <title>Gym Workout Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Identity Services -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Gym Workout Tracker</h1>
+            <div id="auth-container" class="auth-container">
+                <div id="signin-button"></div>
+                <div id="user-info" class="user-info hidden">
+                    <span id="user-name"></span>
+                    <button id="signout-button" class="btn-signout">Sign Out</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Loading State -->
+            <div id="loading" class="loading hidden">
+                <p>Loading...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="error" class="error hidden">
+                <p id="error-message"></p>
+            </div>
+
+            <!-- Authenticated Content -->
+            <div id="app-content" class="app-content hidden">
+                <!-- Date Selection -->
+                <div class="date-section">
+                    <label for="date-input" class="date-label">Workout Date</label>
+                    <input type="date" id="date-input" class="date-input">
+                </div>
+
+                <!-- Program Day Selection -->
+                <div class="day-section">
+                    <label for="day-select" class="day-label">Program Day</label>
+                    <select id="day-select" class="day-select">
+                        <option value="">Select a day...</option>
+                    </select>
+                </div>
+
+                <!-- Workout Exercises -->
+                <div id="exercises-container" class="exercises-container">
+                    <!-- Exercises will be dynamically inserted here -->
+                </div>
+
+                <!-- Save Button -->
+                <div class="save-section">
+                    <button id="save-button" class="btn-save" disabled>Save Workout</button>
+                    <div id="save-status" class="save-status"></div>
+                </div>
+            </div>
+
+            <!-- Sign-in Prompt -->
+            <div id="signin-prompt" class="signin-prompt">
+                <p>Please sign in with Google to access your workout tracker.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Hidden configuration -->
+    <!-- Users must set SPREADSHEET_ID and CLIENT_ID manually -->
+    <script>
+        // Configuration - users must set these values
+        window.CONFIG = {
+            SPREADSHEET_ID: '16uncGY5RJqb0o3bXLJ2yLtFm3WSFQ5cgZCTL2vWKG3E', // Set this to your Google Sheet ID
+            CLIENT_ID: '244099640140-2l5c016l35glf4e02r829n3v624g3k91.apps.googleusercontent.com' // Set this to your OAuth Client ID
+        };
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
