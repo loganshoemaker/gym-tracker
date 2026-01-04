@@ -15,7 +15,7 @@
         <header class="header">
             <h1>Gym Workout Tracker</h1>
             <div id="auth-container" class="auth-container">
-                <div id="signin-button"></div>
+                <div id="signin-button" class="hidden"></div>
                 <div id="user-info" class="user-info hidden">
                     <span id="user-name"></span>
                     <button id="signout-button" class="btn-signout">Sign Out</button>
@@ -66,6 +66,7 @@
             <!-- Sign-in Prompt -->
             <div id="signin-prompt" class="signin-prompt">
                 <p>Please sign in with Google to access your workout tracker.</p>
+                <div id="signin-button-prompt"></div>
             </div>
         </main>
     </div>
@@ -76,7 +77,7 @@
         // Configuration - users must set these values
         window.CONFIG = {
             SPREADSHEET_ID: '16uncGY5RJqb0o3bXLJ2yLtFm3WSFQ5cgZCTL2vWKG3E', // Set this to your Google Sheet ID
-            CLIENT_ID: '244099640140-2l5c016l35glf4e02r829n3v624g3k91.apps.googleusercontent.com' // Set this to your OAuth Client ID
+            CLIENT_ID: '939428364976-kinj5ulb4tkuv1bpddq4jp4kua41iivl.apps.googleusercontent.com' // Set this to your OAuth Client ID
         };
     </script>
     <script src="app.js"></script>

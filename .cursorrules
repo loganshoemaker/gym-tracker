@@ -1,0 +1,48 @@
+# Gym Workout Tracker - Cursor Rules
+
+## Local Development Server
+
+This project requires a local web server to run (Google OAuth doesn't work with file:// protocol).
+
+### Starting the Server
+Use Node.js http-server:
+```bash
+npx --yes http-server -p 8000 -c-1
+```
+The `-c-1` flag disables caching for development.
+
+### Stopping the Server
+Since it runs in the background, use one of these methods:
+
+**Method 1: Find and kill by port**
+```powershell
+# Find the process
+netstat -ano | findstr :8000
+# Kill it (replace PID with the number from above)
+taskkill /PID <PID> /F
+```
+
+**Method 2: Kill all Node processes (use with caution)**
+```powershell
+Get-Process | Where-Object {$_.Path -like "*node*"} | Stop-Process -Force
+```
+
+**Method 3: Run in foreground and use Ctrl+C**
+Don't use `is_background: true` - run normally so user can press Ctrl+C
+
+### Important Notes
+- Server must run on port 8000 (or update OAuth Client ID authorized origins)
+- Access the app at: http://localhost:8000
+- Never open index.html directly (file:// protocol won't work with Google OAuth)
+
+## Project Structure
+- `index.html` - Main HTML file
+- `style.css` - Styles
+- `app.js` - Application logic
+- Google Sheets API integration for data storage
+- Google Identity Services for authentication
+
+## Configuration
+- SPREADSHEET_ID and CLIENT_ID are configured in index.html
+- OAuth Client ID must have http://localhost:8000 in authorized origins
+
